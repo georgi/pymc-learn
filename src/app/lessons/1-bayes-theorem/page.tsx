@@ -85,9 +85,9 @@ function SectionNumber({ n }: { n: number }) {
 
 export default function BayesTheoremLesson() {
   // Medical test state
-  const [prevalence, setPrevalence] = useState([0.01]);
-  const [sensitivity, setSensitivity] = useState([0.95]);
-  const [specificity, setSpecificity] = useState([0.95]);
+  const [prevalence, setPrevalence] = useState(0.01);
+  const [sensitivity, setSensitivity] = useState(0.95);
+  const [specificity, setSpecificity] = useState(0.95);
 
   // Beta distribution state
   const [alpha, setAlpha] = useState(1);
@@ -95,9 +95,9 @@ export default function BayesTheoremLesson() {
 
   // Derived: Bayes calculation for medical test
   const medicalCalc = useMemo(() => {
-    const prev = prevalence[0];
-    const sens = sensitivity[0];
-    const spec = specificity[0];
+    const prev = prevalence;
+    const sens = sensitivity;
+    const spec = specificity;
 
     const pPositive = sens * prev + (1 - spec) * (1 - prev);
     const pDiseaseGivenPositive = pPositive > 0 ? (sens * prev) / pPositive : 0;
@@ -305,12 +305,12 @@ export default function BayesTheoremLesson() {
                       Disease prevalence (prior)
                     </span>
                     <span className="font-mono text-primary">
-                      {(prevalence[0] * 100).toFixed(1)}%
+                      {(prevalence * 100).toFixed(1)}%
                     </span>
                   </div>
                   <Slider
-                    value={prevalence}
-                    onValueChange={(v) => setPrevalence(v as number[])}
+                    value={[prevalence]}
+                    onValueChange={(v: any) => setPrevalence(Array.isArray(v) ? v[0] : v)}
                     min={0.001}
                     max={0.5}
                     step={0.001}
@@ -326,12 +326,12 @@ export default function BayesTheoremLesson() {
                       Test sensitivity (true positive rate)
                     </span>
                     <span className="font-mono text-primary">
-                      {(sensitivity[0] * 100).toFixed(1)}%
+                      {(sensitivity * 100).toFixed(1)}%
                     </span>
                   </div>
                   <Slider
-                    value={sensitivity}
-                    onValueChange={(v) => setSensitivity(v as number[])}
+                    value={[sensitivity]}
+                    onValueChange={(v: any) => setSensitivity(Array.isArray(v) ? v[0] : v)}
                     min={0.5}
                     max={1}
                     step={0.005}
@@ -347,12 +347,12 @@ export default function BayesTheoremLesson() {
                       Test specificity (true negative rate)
                     </span>
                     <span className="font-mono text-primary">
-                      {(specificity[0] * 100).toFixed(1)}%
+                      {(specificity * 100).toFixed(1)}%
                     </span>
                   </div>
                   <Slider
-                    value={specificity}
-                    onValueChange={(v) => setSpecificity(v as number[])}
+                    value={[specificity]}
+                    onValueChange={(v: any) => setSpecificity(Array.isArray(v) ? v[0] : v)}
                     min={0.5}
                     max={1}
                     step={0.005}
@@ -411,7 +411,7 @@ export default function BayesTheoremLesson() {
                     <YAxis
                       domain={[0, 100]}
                       tick={{ fontSize: 12 }}
-                      tickFormatter={(v: number) => `${v}%`}
+                      tickFormatter={(v: any) => `${v}%`}
                       axisLine={false}
                       tickLine={false}
                     />
@@ -460,19 +460,19 @@ export default function BayesTheoremLesson() {
                   <div className="flex flex-wrap items-center gap-1">
                     <InlineMath math="P(\text{Disease}) =" />
                     <span className="font-mono text-primary">
-                      {prevalence[0].toFixed(4)}
+                      {prevalence.toFixed(4)}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1">
                     <InlineMath math="P(+ \mid \text{Disease}) =" />
                     <span className="font-mono text-primary">
-                      {sensitivity[0].toFixed(4)}
+                      {sensitivity.toFixed(4)}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1">
                     <InlineMath math="P(+ \mid \text{No Disease}) = 1 - \text{specificity} =" />
                     <span className="font-mono text-primary">
-                      {(1 - specificity[0]).toFixed(4)}
+                      {(1 - specificity).toFixed(4)}
                     </span>
                   </div>
                   <Separator className="my-2" />
@@ -518,7 +518,7 @@ export default function BayesTheoremLesson() {
                     </div>
                     <Slider
                       value={[alpha]}
-                      onValueChange={(v) => setAlpha((v as number[])[0])}
+                      onValueChange={(v: any) => setAlpha(Array.isArray(v) ? v[0] : v)}
                       min={0.1}
                       max={50}
                       step={0.1}
@@ -533,7 +533,7 @@ export default function BayesTheoremLesson() {
                     </div>
                     <Slider
                       value={[beta]}
-                      onValueChange={(v) => setBeta((v as number[])[0])}
+                      onValueChange={(v: any) => setBeta(Array.isArray(v) ? v[0] : v)}
                       min={0.1}
                       max={50}
                       step={0.1}
@@ -633,7 +633,7 @@ export default function BayesTheoremLesson() {
                       type="number"
                       domain={[0, 1]}
                       tick={{ fontSize: 12 }}
-                      tickFormatter={(v: number) => v.toFixed(1)}
+                      tickFormatter={(v: any) => v.toFixed(1)}
                       axisLine={false}
                       tickLine={false}
                       label={{

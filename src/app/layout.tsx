@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import Link from "next/link";
-
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "PyMC Learn — Interactive Bayesian Statistics",
@@ -15,13 +13,13 @@ const lessons = [
   { slug: "1-bayes-theorem", title: "Bayes' Theorem", badge: "Foundation" },
   { slug: "2-distributions", title: "Distributions", badge: "Foundation" },
   { slug: "3-first-pymc-model", title: "First PyMC Model", badge: "Applied" },
-  { slug: "4-mcmc-sampling", title: "MCMC Sampling", soon: true },
-  { slug: "5-hierarchical-models", title: "Hierarchical Models", soon: true },
-  { slug: "6-linear-regression", title: "Bayesian Regression", soon: true },
-  { slug: "7-model-comparison", title: "Model Comparison", soon: true },
-  { slug: "8-generative-models", title: "Generative Models", soon: true },
-  { slug: "9-glms", title: "GLMs with PyMC", soon: true },
-  { slug: "10-real-world", title: "Real-World Project", soon: true },
+  { slug: "4-mcmc-sampling", title: "MCMC Sampling", badge: "Theory" },
+  { slug: "5-hierarchical-models", title: "Hierarchical Models", badge: "Advanced" },
+  { slug: "6-linear-regression", title: "Bayesian Regression", badge: "Applied" },
+  { slug: "7-model-comparison", title: "Model Comparison", badge: "Advanced" },
+  { slug: "8-generative-models", title: "Generative Models", badge: "Advanced" },
+  { slug: "9-glms", title: "GLMs with PyMC", badge: "Applied" },
+  { slug: "10-real-world", title: "Real-World Project", badge: "Project" },
 ];
 
 export default function RootLayout({
@@ -29,7 +27,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-zinc-950 text-zinc-100 min-h-screen`}>
+      <body className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-zinc-950 text-zinc-100 min-h-screen font-sans`}>
         <nav className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-50">
           <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
             <Link href="/" className="font-bold text-lg hover:text-zinc-300 transition-colors">
@@ -49,21 +47,13 @@ export default function RootLayout({
           <ul className="space-y-1">
             {lessons.map((lesson, i) => (
               <li key={lesson.slug}>
-                {lesson.soon ? (
-                  <span className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-600 rounded-md">
-                    <span className="text-xs text-zinc-700 w-5">{i + 1}.</span>
-                    {lesson.title}
-                    <span className="ml-auto text-[10px] text-zinc-700 border border-zinc-800 rounded px-1">soon</span>
-                  </span>
-                ) : (
-                  <Link
-                    href={`/lessons/${lesson.slug}`}
-                    className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50 rounded-md transition-colors"
-                  >
-                    <span className="text-xs text-zinc-600 w-5">{i + 1}.</span>
-                    {lesson.title}
-                  </Link>
-                )}
+                <Link
+                  href={`/lessons/${lesson.slug}`}
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50 rounded-md transition-colors"
+                >
+                  <span className="text-xs text-zinc-600 w-5">{i + 1}.</span>
+                  {lesson.title}
+                </Link>
               </li>
             ))}
           </ul>

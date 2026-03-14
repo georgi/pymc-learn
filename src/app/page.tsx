@@ -27,59 +27,59 @@ const lessons = [
   },
   {
     num: 4,
+    slug: "4-mcmc-sampling",
     title: "MCMC Sampling",
     desc: "Wie Metropolis-Hastings und NUTS funktionieren. Trace Plots, Convergence Diagnostics, R-hat.",
     badge: "Theory",
     color: "text-amber-400 border-amber-400/30",
-    soon: true,
   },
   {
     num: 5,
+    slug: "5-hierarchical-models",
     title: "Hierarchische Modelle",
     desc: "Partial Pooling, Shrinkage, Multi-Level Models. Das Radon-Beispiel.",
     badge: "Advanced",
     color: "text-purple-400 border-purple-400/30",
-    soon: true,
   },
   {
     num: 6,
+    slug: "6-linear-regression",
     title: "Bayesian Regression",
     desc: "Lineare Regression mit Unsicherheit. Posterior Predictive Checks. Vergleich mit OLS.",
     badge: "Applied",
     color: "text-emerald-400 border-emerald-400/30",
-    soon: true,
   },
   {
     num: 7,
+    slug: "7-model-comparison",
     title: "Model Comparison",
     desc: "WAIC, LOO-CV, Bayes Factors. Wann ist ein Modell besser als ein anderes?",
     badge: "Advanced",
     color: "text-purple-400 border-purple-400/30",
-    soon: true,
   },
   {
     num: 8,
+    slug: "8-generative-models",
     title: "Generative Modelle",
     desc: "Prior Predictive Checks, Posterior Predictive Checks. Simulieren vor dem Fitten.",
     badge: "Advanced",
     color: "text-purple-400 border-purple-400/30",
-    soon: true,
   },
   {
     num: 9,
+    slug: "9-glms",
     title: "GLMs mit PyMC",
     desc: "Logistic Regression, Poisson Regression. Link Functions und ihre Interpretation.",
     badge: "Applied",
     color: "text-emerald-400 border-emerald-400/30",
-    soon: true,
   },
   {
     num: 10,
+    slug: "10-real-world",
     title: "Real-World Projekt",
     desc: "Ein komplettes Bayesianisches Analyse-Projekt von Anfang bis Ende mit eigenem Dataset.",
     badge: "Project",
     color: "text-rose-400 border-rose-400/30",
-    soon: true,
   },
 ];
 
@@ -104,34 +104,20 @@ export default function Home() {
 
       <div className="grid gap-4">
         {lessons.map((lesson) => (
-          <div key={lesson.num} className={`group rounded-lg border ${lesson.soon ? 'border-zinc-800/50 opacity-50' : 'border-zinc-800 hover:border-zinc-600'} transition-colors`}>
-            {lesson.soon ? (
-              <div className="p-5 flex items-start gap-4">
-                <span className="text-2xl font-bold text-zinc-800 w-8 shrink-0">{lesson.num}</span>
+          <div key={lesson.num} className="group rounded-lg border border-zinc-800 hover:border-zinc-600 transition-colors">
+            <Link href={`/lessons/${lesson.slug}`} className="block p-5">
+              <div className="flex items-start gap-4">
+                <span className="text-2xl font-bold text-zinc-600 group-hover:text-zinc-400 w-8 shrink-0 transition-colors">{lesson.num}</span>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-zinc-600">{lesson.title}</h3>
+                    <h3 className="font-semibold group-hover:text-white transition-colors">{lesson.title}</h3>
                     <span className={`text-[10px] px-1.5 py-0.5 rounded border ${lesson.color}`}>{lesson.badge}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 text-zinc-600">coming soon</span>
                   </div>
-                  <p className="text-sm text-zinc-700">{lesson.desc}</p>
+                  <p className="text-sm text-zinc-400">{lesson.desc}</p>
                 </div>
+                <span className="ml-auto text-zinc-700 group-hover:text-zinc-400 transition-colors shrink-0">→</span>
               </div>
-            ) : (
-              <Link href={`/lessons/${lesson.slug}`} className="block p-5">
-                <div className="flex items-start gap-4">
-                  <span className="text-2xl font-bold text-zinc-600 group-hover:text-zinc-400 w-8 shrink-0 transition-colors">{lesson.num}</span>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-semibold group-hover:text-white transition-colors">{lesson.title}</h3>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded border ${lesson.color}`}>{lesson.badge}</span>
-                    </div>
-                    <p className="text-sm text-zinc-400">{lesson.desc}</p>
-                  </div>
-                  <span className="ml-auto text-zinc-700 group-hover:text-zinc-400 transition-colors shrink-0">→</span>
-                </div>
-              </Link>
-            )}
+            </Link>
           </div>
         ))}
       </div>

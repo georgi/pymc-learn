@@ -618,7 +618,7 @@ export default function Lesson3() {
                   dataKey="x"
                   type="number"
                   domain={[0, 1]}
-                  tickFormatter={(v: number) => v.toFixed(1)}
+                  tickFormatter={(v: any) => v.toFixed(1)}
                   fontSize={12}
                 />
                 <YAxis fontSize={12} />
@@ -900,7 +900,7 @@ az.plot_posterior(trace, var_names=['delta'], ref_val=0)`}
                 <XAxis
                   dataKey="x"
                   type="number"
-                  tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
+                  tickFormatter={(v: any) => `${(v * 100).toFixed(0)}%`}
                   fontSize={12}
                 />
                 <YAxis fontSize={12} />
@@ -949,7 +949,7 @@ az.plot_posterior(trace, var_names=['delta'], ref_val=0)`}
                 <XAxis
                   dataKey="x"
                   type="number"
-                  tickFormatter={(v: number) => `${(v * 100).toFixed(1)}%`}
+                  tickFormatter={(v: any) => `${(v * 100).toFixed(1)}%`}
                   fontSize={12}
                 />
                 <YAxis fontSize={12} />
